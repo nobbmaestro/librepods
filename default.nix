@@ -40,8 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
 
   # main.cpp doesn't search the Nix store, so add the installed translation path.
   postPatch = ''
-    substituteInPlace main.cpp 
-      --replace-fail '"/usr/share/openpods/translations",' 
+    substituteInPlace main.cpp \
+      --replace-fail '"/usr/share/openpods/translations",' \
         "\"$out/share/openpods/translations\", \"/usr/share/openpods/translations\","
   '';
 
@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   postInstall = ''
-    substituteInPlace $out/share/systemd/user/librepods.service 
+    substituteInPlace $out/share/systemd/user/librepods.service \
       --replace-fail '%h/.local/bin/librepods' "$out/bin/librepods"
   '';
 

@@ -64,6 +64,11 @@
         };
 
       flake = {
+        nixosModules = {
+          default = inputs.self.nixosModules.librepods;
+          librepods = import ./module.nix inputs.self;
+        };
+
         overlays.default = final: prev: {
           librepods = inputs.self.packages.${final.system}.librepods;
         };
